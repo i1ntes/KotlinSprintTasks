@@ -7,13 +7,13 @@ fun main() {
         )
     room.addUser(user1)
     room.addUser(user2)
-    room.updateUserStatusInRoom(userName = "Артем", newStatus = "Новый статус")
+    room.updateUserStatusInRoom(userName = "Артем", newStatus = "разговаривает")
 }
 
 class Room(
     val name: String,
     var cover: Int,
-    var activeUsers: MutableList<User> = mutableListOf(),
+    val activeUsers: MutableList<User> = mutableListOf(),
 ) {
     fun addUser(user: User) {
         activeUsers.add(user)
@@ -22,9 +22,12 @@ class Room(
     fun updateUserStatusInRoom(userName: String, newStatus: String) {
         for (user in activeUsers) {
             if (user.name == userName) {
-                println("Ваш статус: ${user.status}")
-                user.status = newStatus
-                println("Статус изменен на ${user.status}")
+                when (newStatus) {
+                    "пользователь заглушен" -> user.status = newStatus
+                    "разговаривает" -> user.status = newStatus
+                    "микрофон выключен" -> user.status = newStatus
+                    else -> println("Введите корректный статус")
+                }
             }
         }
     }
@@ -33,4 +36,5 @@ class Room(
 class User(
     val name: String,
     var status: String = "микрофон выключен",
+    val cover: Int = 1,
 )
