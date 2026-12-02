@@ -45,7 +45,7 @@ class Forum() {
             }
             thread.add("$authorName: ${msg.message}")
         }
-        println(thread.joinToString(" "))
+        println(thread.joinToString("\n"))
     }
 }
 
