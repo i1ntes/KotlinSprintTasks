@@ -1,14 +1,16 @@
 fun main() {
     val forum = Forum()
-    forum.createNewUser("Артём")
-    forum.createNewUser("Никита")
-    forum.createNewMessage(1, "Привет, Никита")
-    forum.createNewMessage(2, "Привет, Артём")
+    val newUser1 = forum.createNewUser("Артём")
+    val newUser2 = forum.createNewUser("Никита")
+    forum.createNewMessage(newUser1.userId, "Привет, Никита")
+    forum.createNewMessage(newUser2.userId, "Привет, Артём")
+    forum.createNewMessage(newUser1.userId, "Как дела?")
+    forum.createNewMessage(newUser2.userId, "Хорошо!")
     forum.printThread()
 }
 
 class Forum() {
-    val usersList: MutableList<ForumUser> = mutableListOf()
+    private val usersList: MutableList<ForumUser> = mutableListOf()
     val userMessages: MutableList<ForumMessage> = mutableListOf()
     var userId: Int = 1
     fun createNewUser(userName: String): ForumUser {
