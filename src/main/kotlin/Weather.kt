@@ -11,7 +11,6 @@ class Weather {
     var dayTemperature: Int = 0
     var nightTemperature: Int = 0
     var countOfPrecipitation: Int = 0
-
     fun assignment(dayTemp: Int, nightTemp: Int, precipitation: Int) {
         dayTemperature = dayTemp
         nightTemperature = nightTemp
