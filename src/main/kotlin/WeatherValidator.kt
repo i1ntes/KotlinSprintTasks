@@ -1,9 +1,6 @@
 fun main() {
     val day1 = WeatherValidator(15, 3, false)
-    val day2 = WeatherValidator(2, -5, true)
     day1.showWeather()
-    day2.showWeather()
-
 }
 
 class WeatherValidator(
