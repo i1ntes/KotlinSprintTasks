@@ -1,7 +1,6 @@
 fun main() {
     val listOfContacts = mutableListOf<ContactNewCopy>()
     fun addNewContact() {
-        val list = listOfContacts
         println("Введите имя")
         val name = readln()
         println("Введите номер телефона")
@@ -10,10 +9,13 @@ fun main() {
             println("Вы не ввели номер телефона")
         }
         println("Введите название компании")
-        val companyName = readln()
+        var companyName: String? = readln()
+        if (companyName.isNullOrEmpty()) {
+            companyName = null
+        }
         if (number != null) {
             val newContact = ContactNewCopy(name, number, companyName)
-            list.add(newContact)
+            listOfContacts.add(newContact)
         }
     }
     addNewContact()
