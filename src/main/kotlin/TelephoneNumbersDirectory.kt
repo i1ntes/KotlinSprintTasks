@@ -6,7 +6,7 @@ fun main() {
         val number: Long = try {
             readln().toLong()
         } catch (e: NumberFormatException) {
-            println("Ошибка: Вы ввели не число")
+            println("$e\nВы ввели не число")
             return
         }
         println("Введите название компании")
