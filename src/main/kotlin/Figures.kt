@@ -6,7 +6,7 @@ fun main() {
     val figuresList = listOf(circle1, circle2, rectangle1, rectangle2)
 
     fun sumOfBlackFiguresPerimeter(){
-        var sumOfPerimeter = 0
+        var sumOfPerimeter = 0.0
         for (figure in figuresList){
             if (figure.color == "Black"){
                 sumOfPerimeter += figure.perimeterCalculation()
@@ -16,7 +16,7 @@ fun main() {
     }
 
     fun sumOfWhiteFiguresArea(){
-        var sumOfArea = 0
+        var sumOfArea = 0.0
         for (figure in figuresList){
             if (figure.color == "White"){
                 sumOfArea += figure.areaCalculation()
@@ -29,24 +29,24 @@ fun main() {
 }
 
 abstract class Figure (val color: String,) {
-    abstract fun areaCalculation(): Int
-    abstract fun perimeterCalculation(): Int
+    abstract fun areaCalculation(): Double
+    abstract fun perimeterCalculation(): Double
 }
 
 class Circle (color: String, val radius: Int) : Figure(color) {
-    override fun areaCalculation(): Int {
-        return (Math.PI * radius * radius).toInt()
+    override fun areaCalculation(): Double {
+        return Math.PI * radius * radius
     }
-    override fun perimeterCalculation(): Int {
-        return (Math.PI * 2 * radius).toInt()
+    override fun perimeterCalculation(): Double {
+        return Math.PI * 2 * radius
     }
 }
 
 class Rectangle (color: String, val height: Int, val width: Int) : Figure(color) {
-    override fun areaCalculation(): Int {
-        return width * height
+    override fun areaCalculation(): Double {
+        return (width * height).toDouble()
     }
-    override fun perimeterCalculation(): Int{
-        return (width + height) * 2
+    override fun perimeterCalculation(): Double{
+        return ((width + height) * 2).toDouble()
     }
 }
