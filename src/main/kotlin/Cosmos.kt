@@ -17,7 +17,7 @@ class Planet(
     hasAnAtmosphere: Boolean,
     suitableForLanding: Boolean,
     val name: String,
-    val satellites: MutableList<Satellite> = mutableListOf<Satellite>(),
+    val satellites: List<Satellite> = listOf<Satellite>(),
 ) : CosmicBody(hasAnAtmosphere, suitableForLanding) {
     fun showInfo() {
         println("Название планеты: $name")
