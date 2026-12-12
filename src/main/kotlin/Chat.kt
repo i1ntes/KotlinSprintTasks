@@ -2,11 +2,9 @@ fun main() {
     val chat = Chat()
     val artem = chat.createUser("Artem")
     val polina = chat.createUser("Polina")
-    chat.addMessage(artem, "Privet")
-    chat.addThreadMessage(polina, "qqq",artem.userId)
-    chat.addThreadMessage(artem, "kak dela?", artem.userId)
-    chat.addMessage(polina, "vsem privet")
-    chat.addThreadMessage(artem, "privet Polina", polina.userId)
+    val artemMessage = chat.addMessage("Privet, ya Artem", artem)
+    chat.addThreadMessage("privet, ya Polina", polina, artemMessage?.id)
+    chat.addThreadMessage("kak dela?", artem, artemMessage?.id)
     chat.printChat()
 }
 
@@ -19,12 +17,11 @@ class Chat() {
         val user = User(0,"anonim")
         if (username.isNotEmpty()) {
             userCount++
-            val user = User(userCount, username)
-            return user
+            return User(userCount, username)
         } else return user
     }
 
-    fun addMessage(username: User, message: String): Message? {
+    fun addMessage(message: String, username: User): Message? {
         if (message.isNotEmpty()) {
             messageCount++
             val msg = Message(messageCount, username, message)
@@ -33,12 +30,12 @@ class Chat() {
         } else return null
     }
 
-    fun addThreadMessage(username: User, message: String, parentMessageId: Int?): ChildMessage? {
+    fun addThreadMessage(message: String, username: User, parentMessageId: Int?): ChildMessage? {
         val parentId = parentMessageId ?: return null
         for (childMessage in messageList) {
-            if (childMessage.id == parentMessageId) {
+            if (childMessage.id == parentId) {
                 messageCount++
-                val msg = ChildMessage(messageCount, username, message, parentMessageId)
+                val msg = ChildMessage(messageCount, username, message, parentId)
                 messageList.add(msg)
                 return msg
             }
