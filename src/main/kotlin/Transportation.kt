@@ -1,134 +1,139 @@
 fun main() {
     var warehouse = 0
     var passengerStop = 0
-    val passengerCar1 =  PassengerCar(3, "Honda")
-    val passengerCar2 =  PassengerCar(3, "Silver")
+
+    val passengerCar1 = PassengerCar(3, "Honda")
+    val passengerCar2 = PassengerCar(3, "Silver")
     val cargoCar1 = Truck(1, 2000, "Truck")
     val cargoCar2 = Truck(1, 2000, "Truck2")
-    passengerCar1.loading(2, 0)
-    passengerCar2.loading(2, 0)
-    cargoCar1.loading(1, 1000)
-    cargoCar2.loading(1, 1000)
-    passengerCar1.doMove(passengerCar1.canMove)
-    passengerCar2.doMove(passengerCar2.canMove)
-    cargoCar1.doMove(cargoCar1.canMove)
-    cargoCar2.doMove(cargoCar2.canMove)
-    passengerStop += passengerCar1.unloading().first
-    passengerStop += passengerCar2.unloading().first
-    passengerStop += cargoCar2.unloading().first
-    passengerStop += cargoCar1.unloading().first
-    warehouse += cargoCar1.unloading().second
-    passengerStop += cargoCar2.unloading().second
+
+    passengerCar1.loadPassengers(2)
+    passengerCar2.loadPassengers(2)
+    cargoCar1.loadPassengers(1)
+    cargoCar2.loadPassengers(1)
+    cargoCar1.loadCargo(1000)
+    cargoCar2.loadCargo(1000)
+
+    passengerCar1.doMove()
+    passengerCar2.doMove()
+    cargoCar1.doMove()
+    cargoCar2.doMove()
+
+    passengerStop += passengerCar1.unloadPassengers()
+    passengerStop += passengerCar2.unloadPassengers()
+    passengerStop += cargoCar1.unloadPassengers()
+    passengerStop += cargoCar2.unloadPassengers()
+
+    warehouse += cargoCar1.unloadCargo()
+    warehouse += cargoCar2.unloadCargo()
+
+    println("На остановке: $passengerStop пассажиров, на складе: $warehouse кг груза")
 }
 
 abstract class Car(val passengerCapacity: Int = 0, val liftingCapacity: Int = 0)
 
 class PassengerCar(
     passengerCapacity: Int = 3,
-    val name: String,
-) : Car(passengerCapacity), Loading, Unloading, Movement {
-    private val mayLoad = 3
-    private val mayLifting = 0
-    var passengersInCar: Int = 0
-    var cargoInCar: Int = 0
-    var canMove: Boolean = false
+    override val name: String,
+) : Car(passengerCapacity, liftingCapacity = 0), Movement, PassengerTransport {
+    override val maxPassengers: Int = passengerCapacity
+    override var currentPassengers: Int = 0
 
     init {
-        if (passengerCapacity > mayLoad) {
+        if (passengerCapacity > 3) {
             throw IllegalArgumentException("The passenger capacity must be no more than 3 people.")
         }
-        if (liftingCapacity > mayLifting) {
-            throw IllegalArgumentException("Load capacity must be 0")
-        }
     }
 
-    override fun loading(passengers: Int, lifting: Int) {
-        super.loading(passengers, lifting)
-        if (passengers <= mayLoad && lifting <= mayLifting) {
-            passengersInCar = passengers
-            cargoInCar = lifting
-            canMove = true
-            println("Загрузил машину $name")
-        } else println("Не смог загрузить машину $name")
-    }
-
-    override fun unloading(): Pair<Int, Int> {
-        super.unloading()
-        return Pair(passengersInCar, cargoInCar)
-        passengersInCar = 0
-        cargoInCar = 0
-        canMove = false
-    }
-
-    override fun doMove(canMove: Boolean) {
-        if (canMove) {
-            println("Машина $name едет")
-        }
+    override fun canMove(): Boolean {
+        return currentPassengers > 0
     }
 }
 
 class Truck(
     passengerCapacity: Int = 1,
     liftingCapacity: Int = 2000,
-    val name: String,
-) : Car(passengerCapacity, liftingCapacity), Loading, Unloading, Movement {
-    private val mayLoad = 1
-    private val mayLifting = 2000
-    var passengersInCar: Int = 0
-    var cargoInCar: Int = 0
-    var canMove: Boolean = false
+    override val name: String,
+) : Car(passengerCapacity, liftingCapacity), Movement, PassengerTransport, CargoTransport {
+    override val maxPassengers: Int = passengerCapacity
+    override var currentPassengers: Int = 0
+
+    override val maxCargo: Int = liftingCapacity
+    override var currentCargo: Int = 0
 
     init {
-        if (passengerCapacity > mayLoad) {
+        if (passengerCapacity > 1) {
             throw IllegalArgumentException("The passenger capacity must be no more than 1 people.")
-        }
-        if (liftingCapacity > mayLifting) {
-            throw IllegalArgumentException("The load capacity must not exceed 2000 kg.")
-        }
-    }
-
-    override fun loading(passengers: Int, lifting: Int) {
-        super.loading(passengers, lifting)
-        if (passengers <= mayLoad && lifting <= mayLifting) {
-            passengersInCar = passengers
-            cargoInCar = lifting
-            canMove = true
-            println("Загрузил машину $name")
-        } else println("Не смог загрузить машину $name")
-    }
-
-    override fun unloading(): Pair<Int, Int> {
-        super.unloading()
-        return Pair(passengersInCar, cargoInCar)
-        passengersInCar = 0
-        cargoInCar = 0
-        canMove = false
-    }
-
-    override fun doMove(canMove: Boolean) {
-        if (canMove) {
-            println("Машина $name едет")
+            if (liftingCapacity > 2000) {
+                throw IllegalArgumentException("The load capacity must not exceed 2000 kg.")
+            }
         }
     }
 
+    override fun canMove(): Boolean {
+        return currentPassengers > 0 || currentCargo > 0
+    }
 }
 
 
 interface Movement {
-    fun doMove(canMove: Boolean) {
-        println("Едем")
+    val name: String
+
+    fun canMove(): Boolean
+
+    fun doMove() {
+        if (canMove()) {
+            println("Машина $name едет")
+        } else {
+            println("Машина $name не может ехать")
+        }
     }
 }
 
-interface Loading {
-    fun loading(passengers: Int, lifting: Int) {
-        println("Проверяю, можно ли загрузить машину")
+interface PassengerTransport {
+    val maxPassengers: Int
+    var currentPassengers: Int
+
+    fun loadPassengers(count: Int): Boolean {
+        println("Проверяю, можно ли загрузить пассажиров")
+        val target = currentPassengers + count
+        if (count < 0 || target > maxPassengers) {
+            println("Не смог загрузить пассажиров")
+            return false
+        }
+        currentPassengers = target
+        println("Загрузил $currentPassengers пассажиров")
+        return true
+    }
+
+    fun unloadPassengers(): Int {
+        val unloaded = currentPassengers
+        println("Высадил $unloaded пассажиров")
+        currentPassengers = 0
+        return unloaded
     }
 }
 
-interface Unloading {
-    fun unloading(): Pair<Int, Int> {
-        println("Разгрузил машину")
-        return Pair(0, 0)
+interface CargoTransport {
+    val maxCargo: Int
+    var currentCargo: Int
+
+    fun loadCargo(weight: Int): Boolean {
+        println("Проверяю, можно ли загрузить груз")
+        val target = currentCargo + weight
+        if (weight < 0 || target > maxCargo) {
+            println("Не смог загрузить груз")
+            return false
+        }
+        currentCargo = target
+        println("Загрузил $currentCargo кг груза")
+        return true
+    }
+
+    fun unloadCargo(): Int {
+        val unloaded = currentCargo
+        println("Разгрузил $unloaded кг груз")
+        currentCargo = 0
+        return unloaded
     }
 }
