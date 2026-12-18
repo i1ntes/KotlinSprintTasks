@@ -40,7 +40,7 @@ class PassengerCar(
     override var currentPassengers: Int = 0
 
     init {
-        if (passengerCapacity > 3) {
+        if (passengerCapacity > 3 || passengerCapacity < 0) {
             throw IllegalArgumentException("The passenger capacity must be no more than 3 people.")
         }
     }
@@ -62,13 +62,14 @@ class Truck(
     override var currentCargo: Int = 0
 
     init {
-        if (passengerCapacity > 1) {
+        if (passengerCapacity > 1 || passengerCapacity < 0) {
             throw IllegalArgumentException("The passenger capacity must be no more than 1 people.")
-            if (liftingCapacity > 2000) {
+        }
+            if (liftingCapacity > 2000 || liftingCapacity < 0) {
                 throw IllegalArgumentException("The load capacity must not exceed 2000 kg.")
             }
         }
-    }
+
 
     override fun canMove(): Boolean {
         return currentPassengers > 0 || currentCargo > 0
