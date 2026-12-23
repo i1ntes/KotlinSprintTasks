@@ -6,9 +6,7 @@ fun main() {
     println("Площадь окружности = $area")
 }
 
-class Circle(radius: Double) {
-    var radius: Double = radius
-    private set
+class Circle(private val radius: Double) {
     private val pi = 3.14
 
     fun getCircumference(): Double {
