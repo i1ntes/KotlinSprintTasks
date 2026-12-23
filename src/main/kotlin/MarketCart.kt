@@ -1,27 +1,23 @@
 fun main() {
     val order = Order(12345)
-    order.getNewStatus()
+    order.getNewStatus("Скорее, пожалуйста")
 }
 
 class Order(number: Int) {
-    var orderNumber = number
-    private set
-    private var orderIsReady = false
+    private val orderNumber = number
     private var status = "Заказ в обработке"
 
-    private fun changeStatus(isValid: Boolean) {
-        if (isValid) {
-            orderIsReady = true
-            status = "Заказ принят"
-        }
+    private fun changeStatus(isValid: Boolean, newStatus: String) {
+        if (isValid) status = newStatus
     }
 
-    fun getNewStatus() {
+    fun getNewStatus(newStatus: String){
         println("Напишите номер вашего заказа")
         val userOrderNumber = readln().toInt()
         if (userOrderNumber == orderNumber) {
-            changeStatus(true)
-            println(status)
+            changeStatus(true, newStatus)
+            status = newStatus
+            println("Статус заказа изменен на: $status")
         } else {
             print("Неверный номер заказа")
         }
