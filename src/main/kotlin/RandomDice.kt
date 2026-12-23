@@ -5,7 +5,7 @@ fun main() {
 
 class Dice {
     private val sides = 6
-    private var lastRoll = (1..sides).random()
+    private val lastRoll = (1..sides).random()
 
     fun showRandomRoll() {
         println(lastRoll)
