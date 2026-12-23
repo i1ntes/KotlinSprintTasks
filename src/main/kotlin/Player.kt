@@ -7,7 +7,7 @@ fun main() {
     player.hit(200)
 }
 
-class Player private constructor(val name: String, private var hp: Int, private var power: Int) {
+class Player private constructor(private val name: String, private var hp: Int, private var power: Int) {
     companion object {
         fun create(name: String): Player {
             require(name.isNotBlank()) { "Имя не может быть пустым" }
@@ -17,7 +17,7 @@ class Player private constructor(val name: String, private var hp: Int, private 
     fun hit(hitPower: Int) {
         if (hitPower > power) {
             val damage = hitPower - power
-            hp -= hitPower - power
+            hp -= damage
             println("Вам нанесли $damage урона")
             if (hp <= 0) {
                 death()
