@@ -5,7 +5,7 @@ fun main() {
     user.showInfoAboutValidation(validation)
 }
 
-open class User(
+class User(
     private var username: String = "",
     private var password: String = "",
     ) {
