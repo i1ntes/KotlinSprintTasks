@@ -1,14 +1,13 @@
 fun main() {
     val dice = Dice()
-    println(dice.roll())
+    dice.showRandomRoll()
 }
 
 class Dice {
     private val sides = 6
-    private var lastRoll = 0
+    private var lastRoll = (1..sides).random()
 
-    fun roll(): Int {
-        lastRoll += (1..sides).random()
-        return lastRoll
+    fun showRandomRoll() {
+        println(lastRoll)
     }
 }
