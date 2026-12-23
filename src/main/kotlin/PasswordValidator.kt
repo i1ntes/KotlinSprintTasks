@@ -5,7 +5,10 @@ fun main() {
     user.showInfoAboutValidation(validation)
 }
 
-open class User(var username: String = "", protected var password: String = "") {
+open class User(
+    private var username: String = "",
+    private var password: String = "",
+    ) {
     fun createUser() {
         println("Придумайте логин")
         username = readln()
