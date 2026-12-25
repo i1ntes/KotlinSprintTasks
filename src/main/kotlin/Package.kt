@@ -6,10 +6,11 @@ fun main() {
 }
 
 class Package(val individualNumber: Int, location: String) {
-    var moveCount = 0
+    private var _moveCount = 0
+    val moveCount: Int get() = _moveCount
     var location = location
         set(value) {
-            moveCount++
+            _moveCount++
             field = value
         }
 }
