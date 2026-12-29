@@ -1,19 +1,24 @@
 fun main() {
-    val screen1 = Screen(Circle())
-    val screen2 = Screen(Dot())
-    val screen3 = Screen(Square())
-    val drow1 = screen1.draw(1, 2.5f)
-    val drow2 = screen2.draw(2, 3.5f)
-    val drow3 = screen3.draw(3, 4.5f)
+    val screen = Screen()
+    val circle = Circle()
+    val dot = Dot()
+    val square = Square()
+    val drow1 =screen.draw(circle, 1, 2)
+    val drow2 = screen.draw(dot, 1.3f, 4.6f)
+    val drow3 = screen.draw(square, 27, 38)
     val listOfDrow = listOf(drow1, drow2, drow3)
     for (drow in listOfDrow) {
         println(drow)
     }
 }
 
-class Screen(val figure: Figure) {
-    fun draw(x: Int, y: Float): String {
-        return "Нарисован ${figure.name} в координатах ($x, $y)"
+class Screen {
+    fun draw(figure: Figure, x: Int, y: Int): String {
+        return "Нарисован $figure в координатах ($x, $y)"
+    }
+
+    fun draw(figure: Figure, x: Float, y: Float): String {
+        return "Нарисован $figure в координатах ($x, $y)"
     }
 }
 
@@ -21,8 +26,8 @@ open class Figure(val name: String) {
     override fun toString(): String = name
 }
 
-class Circle(): Figure("Круг")
+class Circle: Figure("Круг")
 
 class Dot: Figure("Точка")
 
-class Square(): Figure("Квадрат")
+class Square: Figure("Квадрат")
