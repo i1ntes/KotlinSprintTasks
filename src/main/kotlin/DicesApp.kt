@@ -1,20 +1,23 @@
 fun main() {
-    val dice = Dice(6)
-    val fourSidesDice = FourSidesDice(4)
-    val eightSidesDice = EightSidesDice(8)
-    val listOfDices = listOf<Dice>(dice, fourSidesDice, eightSidesDice)
+    val fourSidesDice = FourSidesDice()
+    val sixSidesDice = SixSidesDice()
+    val eightSidesDice = EightSidesDice()
+    val listOfDices = listOf<Dice>(fourSidesDice, sixSidesDice, eightSidesDice)
 
     for (dice in listOfDices) {
-        println(dice.roll())
+        dice.roll()
     }
 }
 
 open class Dice(private val sides: Int) {
-    fun roll(): Int = (1..sides).random()
+    fun roll() {
+        val lastRoll = (1..sides).random()
+        println(lastRoll)
+    }
 }
 
-class FourSidesDice(sides: Int) : Dice(sides) {
-}
+class FourSidesDice: Dice(4) {}
 
-class EightSidesDice(sides: Int) : Dice(sides) {
-}
+class SixSidesDice : Dice(6) {}
+
+class EightSidesDice : Dice(8) {}
