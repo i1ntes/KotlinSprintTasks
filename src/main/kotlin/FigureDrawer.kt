@@ -14,11 +14,11 @@ fun main() {
 
 class Screen {
     fun draw(figure: Figure, x: Int, y: Int): String {
-        return "Нарисован $figure в координатах ($x, $y)"
+        return "Фигура $figure нарисована в координатах ($x, $y)"
     }
 
     fun draw(figure: Figure, x: Float, y: Float): String {
-        return "Нарисован $figure в координатах ($x, $y)"
+        return "Фигура $figure нарисована в координатах ($x, $y)"
     }
 }
 
