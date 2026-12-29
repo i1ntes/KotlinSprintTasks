@@ -9,24 +9,28 @@ fun main() {
 }
 
 open class Tamagochi(val name: String) {
-    open fun eat() {}
-    fun sleep() {}
+    open fun eat() {
+        println("$name -> ест")
+    }
+    fun sleep() {
+        println("$name -> спит")
+    }
 }
 
 class Cat(name: String) : Tamagochi(name) {
     override fun eat() {
-        println("$name ест рыбу")
+        println("$name -> ест рыбу")
     }
 }
 
 class Dog(name: String) : Tamagochi(name) {
     override fun eat() {
-        println("$name ест кость")
+        println("$name -> ест кость")
     }
 }
 
 class Fox(name: String) : Tamagochi(name) {
     override fun eat() {
-        println("$name ест ягоды")
+        println("$name -> ест ягоды")
     }
 }
