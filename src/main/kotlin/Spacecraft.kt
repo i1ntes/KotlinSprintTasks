@@ -1,6 +1,6 @@
 fun main() {
     val spacecraft = Spacecraft("Ship", State.TAKEOFF)
-    spacecraft.describe()
+    spacecraft.doSomething()
 }
 
 enum class State {
@@ -22,7 +22,7 @@ class Spacecraft(val name: String, val state: State) {
         TODO()
     }
 
-    fun describe() {
+    fun doSomething() {
         when (state) {
             State.TAKEOFF -> takeOff()
             State.LANDING -> landing()
