@@ -16,9 +16,6 @@ enum class Bullet(val color: String, val damage: Int) {
     BLUE("Синие", 5),
     GREEN("Зеленые", 10),
     RED("Красные", 20);
-
-    fun showColorInfo() = color
-    fun showDamageInfo() = damage
 }
 
 class Tank(val name: String) {
@@ -27,7 +24,7 @@ class Tank(val name: String) {
 
     fun takeBullets(bullets: Bullet) {
         currentBullet = bullets
-        println("$name взял патроны: ${bullets.showColorInfo()} (урон ${bullets.showDamageInfo()})")
+        println("$name взял патроны: ${bullets.color} (урон ${bullets.damage})")
     }
 
     fun shooting() {
@@ -36,6 +33,6 @@ class Tank(val name: String) {
             println("$name не заряжен")
             return
         }
-        println("$name выстрелил и нанёс ${bullet.showDamageInfo()} урона")
+        println("$name выстрелил и нанёс ${bullet.damage} урона")
     }
 }
