@@ -28,7 +28,7 @@ fun main() {
         Person.createPerson(userName, userSex)
     }
 
-    while (Person.personsCount() < 2) {
+    while (Person.personsCount() < 5) {
         println("Укажите имя и пол")
         println("Пол можно указать в формате (${Sex.MALE.displayedName}/${Sex.FEMALE.displayedName})")
         create()
@@ -50,7 +50,7 @@ class Person private constructor(val name: String, val sex: Sex) {
         fun createPerson(name: String, sex: Sex) {
             val person = Person(name, sex)
             listOfPersons.add(person)
-            if (listOfPersons.size == 2) {
+            if (listOfPersons.size == 5) {
                 println(listOfPersons.joinToString("\n"))
             }
         }
